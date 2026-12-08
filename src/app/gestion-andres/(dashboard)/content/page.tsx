@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import RichTextEditor from '../../../../components/RichTextEditor';
+import { compressImage } from '../../../../lib/compress-image';
 
 type WebSettings = Record<string, any>;
 type SuccessCase = {
@@ -94,7 +95,7 @@ export default function ContentPage() {
 
     try {
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append('file', await compressImage(file));
       formData.append('bucket', 'images');
 
       const res = await fetch('/api/admin/upload', {

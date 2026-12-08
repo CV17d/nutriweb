@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { compressImage } from '../../../../lib/compress-image';
 
 type WebSettings = Record<string, any>;
 
@@ -82,9 +83,9 @@ export default function ImagesPage() {
     
     try {
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append('file', await compressImage(file));
       formData.append('bucket', 'images');
-      
+
       const res = await fetch('/api/admin/upload', {
         method: 'POST',
         body: formData,
@@ -142,7 +143,7 @@ export default function ImagesPage() {
       // Si se subió un archivo físico, subirlo primero al bucket
       if (newPhotoFile) {
         const formData = new FormData();
-        formData.append('file', newPhotoFile);
+        formData.append('file', await compressImage(newPhotoFile));
         formData.append('bucket', 'images');
 
         const uploadRes = await fetch('/api/admin/upload', {
