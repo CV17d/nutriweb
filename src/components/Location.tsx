@@ -14,10 +14,10 @@ export default function Location({ photos = [] }: LocationProps) {
           Atención Presencial & Instalaciones
         </div>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight mb-3 sm:mb-4">
-          Consultorio y Ubicación
+          Consultorio Nutricional en Quito y Ubicación Presencial
         </h2>
         <p className="text-sm sm:text-base md:text-lg text-brand-navy/70 leading-relaxed">
-          Conoce el espacio donde realizamos tus evaluaciones antropométricas, análisis de composición corporal y diseño de estrategias nutricionales.
+          Conoce el espacio en Quito donde realizamos tus evaluaciones antropométricas ISAK 2, análisis de composición corporal y diseño de estrategias nutricionales personalizadas.
         </p>
       </div>
 

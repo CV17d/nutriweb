@@ -70,14 +70,64 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon.png', sizes: '512x512', type: 'image/png' },
       { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/logo.svg', type: 'image/svg+xml' },
     ],
-    shortcut: '/icon.svg',
-    apple: '/icon.svg',
+    apple: [
+      { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
   },
   verification: {
     google: "KzURVakMbwY63jq7nCUYa0Sc0vIUQnqFO3vcjqL1dbc",
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": ["MedicalBusiness", "Physician"],
+  "@id": "https://andresburbanonutricionista.com/#physician",
+  "name": "Andrés Burbano | Nutricionista Deportivo y Clínico",
+  "alternateName": "Andrés Burbano Nutricionista",
+  "url": "https://andresburbanonutricionista.com",
+  "logo": "https://andresburbanonutricionista.com/icon.png",
+  "image": "https://andresburbanonutricionista.com/icon.png",
+  "description": "Consulta nutricional deportiva y clínica personalizada presencial en Quito y online para optimización de composición corporal y salud.",
+  "medicalSpecialty": ["Dietetics", "SportsMedicine"],
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Quito",
+    },
+    {
+      "@type": "Country",
+      "name": "Ecuador",
+    },
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Quito",
+    "addressRegion": "Pichincha",
+    "addressCountry": "EC",
+  },
+  "priceRange": "$$",
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://andresburbanonutricionista.com/citas/gratis",
+      "actionPlatform": [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform",
+      ],
+    },
+    "result": {
+      "@type": "Reservation",
+      "name": "Consulta Nutricional de Valoración Gratuita",
+    },
   },
 };
 
@@ -88,13 +138,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
     >
       <head>
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/icon.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-brand-light text-brand-navy selection:bg-brand-electric/20 selection:text-brand-electric">

@@ -1,3 +1,5 @@
+import RemoteImage from "./RemoteImage";
+
 export default function About({ data }: { data?: any }) {
   const title = data?.title || '<span class="text-brand-electric">Nutricionista Deportivo</span>, <br class="hidden md:block" />Entrenador y Chef Profesional';
   const content = data?.content || 'Soy Andrés Burbano. Mi objetivo no es únicamente ayudarte a mejorar tu alimentación...';
@@ -10,7 +12,13 @@ export default function About({ data }: { data?: any }) {
           {/* Columna Izquierda en PC / Inferior en Móvil: Imagen */}
           <div className="relative w-full aspect-[4/5] lg:aspect-[3/4] bg-gray-300 rounded-[2rem] overflow-hidden flex items-center justify-center shadow-lg">
             {imageUrl ? (
-              <img src={imageUrl} alt="Andrés Burbano - Nutricionista Deportivo, Entrenador y Especialista en Antropometría ISAK 2" className="w-full h-full object-cover" />
+              <RemoteImage
+                src={imageUrl}
+                alt="Andrés Burbano - Nutricionista Deportivo, Entrenador y Especialista en Antropometría ISAK 2"
+                fill
+                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
             ) : (
               <span className="text-gray-500 font-medium">Placeholder Imagen (Entrenamiento)</span>
             )}
@@ -27,7 +35,7 @@ export default function About({ data }: { data?: any }) {
           <div className="flex flex-col items-start gap-5 sm:gap-6">
             {/* Badge superior */}
             <div className="border border-brand-electric/20 bg-brand-electric/5 px-4 py-1.5 rounded-full text-[10px] font-bold tracking-wider text-brand-electric uppercase">
-              Perfil Profesional
+              Enfoque Clínico y Deportivo
             </div>
 
             {/* Título Principal */}
@@ -51,7 +59,7 @@ export default function About({ data }: { data?: any }) {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-[10px] text-gray-400 group-hover:text-brand-white/70 font-bold uppercase tracking-widest mb-0.5 transition-colors duration-300">Certificación</span>
-                  <span className="text-sm font-bold text-brand-navy group-hover:text-brand-white leading-tight transition-colors duration-300">Antropometría ISAK 2</span>
+                  <h3 className="text-sm font-bold text-brand-navy group-hover:text-brand-white leading-tight transition-colors duration-300">Antropometría ISAK 2</h3>
                 </div>
               </div>
 
@@ -64,7 +72,7 @@ export default function About({ data }: { data?: any }) {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-[10px] text-gray-400 group-hover:text-brand-white/70 font-bold uppercase tracking-widest mb-0.5 transition-colors duration-300">Nutrición Deportiva</span>
-                  <span className="text-sm font-bold text-brand-navy group-hover:text-brand-white leading-tight transition-colors duration-300">Especialista en Fútbol y Triatlón</span>
+                  <h3 className="text-sm font-bold text-brand-navy group-hover:text-brand-white leading-tight transition-colors duration-300">Especialista en Fútbol y Triatlón</h3>
                 </div>
               </div>
 
@@ -78,7 +86,7 @@ export default function About({ data }: { data?: any }) {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-[10px] text-gray-400 group-hover:text-brand-white/70 font-bold uppercase tracking-widest mb-0.5 transition-colors duration-300">Estrategia Culinaria</span>
-                  <span className="text-sm font-bold text-brand-navy group-hover:text-brand-white leading-tight transition-colors duration-300">Diseñador de Menús de Alto Rendimiento</span>
+                  <h3 className="text-sm font-bold text-brand-navy group-hover:text-brand-white leading-tight transition-colors duration-300">Diseñador de Menús de Alto Rendimiento</h3>
                 </div>
               </div>
 

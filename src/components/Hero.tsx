@@ -1,9 +1,13 @@
 import Link from "next/link";
+import RemoteImage from "./RemoteImage";
 
 export default function Hero({ data }: { data?: any }) {
-  const title = data?.title || '<span class="text-brand-electric">Convierte tu alimentación en una ventaja competitiva</span>';
-  const subtitle = data?.subtitle || 'Planes nutricionales precisos y personalizados para atletas y entusiastas del fitness que buscan optimizar su rendimiento, composición corporal y recuperación.';
+  const defaultTitle = '<span class="text-brand-electric">Nutricionista Deportivo y Clínico en Quito</span><br class="hidden sm:block" /> Convierte tu alimentación en una ventaja competitiva';
+  const title = data?.title || defaultTitle;
+  const subtitle = data?.subtitle || 'Planes nutricionales precisos y personalizados en Quito y online para atletas y pacientes que buscan optimizar su rendimiento, composición corporal y recuperación.';
   const imageUrl = data?.imageUrl || null;
+
+  const containsLocalKeyword = typeof title === 'string' && title.toLowerCase().includes('quito');
 
   return (
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-20 overflow-hidden">
@@ -13,11 +17,21 @@ export default function Hero({ data }: { data?: any }) {
           {/* Badge pequeño superior */}
           <div className="flex items-center gap-2 bg-brand-light border border-gray-200 px-3 py-1.5 rounded-full text-[10px] font-bold tracking-wider text-brand-navy">
             <span className="w-2 h-2 rounded-full bg-brand-electric"></span>
-            NUTRICIÓN DEPORTIVA BASADA EN EVIDENCIA
+            NUTRICIÓN DEPORTIVA Y CLÍNICA BASADA EN EVIDENCIA
           </div>
 
           {/* Título Principal */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand-navy leading-tight tracking-tight" dangerouslySetInnerHTML={{ __html: title }}>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand-navy leading-tight tracking-tight">
+            {!containsLocalKeyword ? (
+              <>
+                <span className="block text-brand-electric text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold uppercase tracking-wide mb-2 sm:mb-3">
+                  Nutricionista Deportivo y Clínico en Quito
+                </span>
+                <span dangerouslySetInnerHTML={{ __html: title }} />
+              </>
+            ) : (
+              <span dangerouslySetInnerHTML={{ __html: title }} />
+            )}
           </h1>
 
           {/* Párrafo Descriptivo */}
@@ -44,7 +58,15 @@ export default function Hero({ data }: { data?: any }) {
         {/* Columna Derecha: Imagen Placeholder y Badges */}
         <div className="relative w-full aspect-square md:aspect-[4/5] lg:aspect-square bg-gray-200 rounded-[2rem] overflow-hidden flex items-center justify-center border border-gray-100 shadow-inner">
           {imageUrl ? (
-            <img src={imageUrl} alt="Andrés Burbano - Nutricionista Deportivo y Clínico en consulta" className="w-full h-full object-cover" />
+            <RemoteImage
+              src={imageUrl}
+              alt="Andrés Burbano - Nutricionista Deportivo y Clínico en consulta"
+              fill
+              sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+              loading="eager"
+              fetchPriority="high"
+              className="object-cover"
+            />
           ) : (
             <span className="text-gray-400 font-medium">Placeholder Imagen (Andrés)</span>
           )}

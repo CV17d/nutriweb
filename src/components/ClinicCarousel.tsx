@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import RemoteImage from './RemoteImage';
 
 export interface ClinicPhoto {
   id: number;
@@ -123,10 +124,12 @@ export default function ClinicCarousel({ photos = [] }: ClinicCarouselProps) {
               index === currentIndex ? 'opacity-100 z-10 scale-100' : 'opacity-0 z-0 scale-105 pointer-events-none'
             }`}
           >
-            <img
+            <RemoteImage
               src={photo.image_url}
               alt={photo.caption || `Instalaciones del consultorio - Foto ${index + 1}`}
-              className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+              fill
+              sizes="(min-width: 768px) 500px, 100vw"
+              className="object-cover object-center transition-transform duration-700 hover:scale-105"
               loading={index === 0 ? 'eager' : 'lazy'}
             />
             {/* Degradado sutil para resaltar controles y contraste */}

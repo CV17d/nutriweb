@@ -142,11 +142,15 @@ export default function Pricing({ plans = [] }: { plans?: any[] }) {
     <section id="planes" className="w-full max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 md:py-24">
       {/* Encabezado */}
       <div className="flex flex-col items-center text-center mb-10 sm:mb-16">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-light border border-brand-electric/20 text-brand-electric text-xs font-bold tracking-wider uppercase mb-4 shadow-xs">
+          <span className="w-2 h-2 rounded-full bg-brand-electric"></span>
+          Enfoque Clínico y Deportivo
+        </div>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-navy mb-3 sm:mb-4 tracking-tight">
-          Planes Nutricionales
+          Planes Nutricionales Personalizados en Quito y Online
         </h2>
         <p className="text-sm sm:text-base md:text-lg text-brand-navy/70 max-w-2xl">
-          Inversiones en tu salud y rendimiento. Elige la opción que mejor se adapte a tus metas y nivel de compromiso.
+          Inversiones en tu salud y rendimiento. Elige la opción que mejor se adapte a tus metas y nivel de compromiso con atención presencial en Quito o modalidad 100% online.
         </p>
       </div>
 

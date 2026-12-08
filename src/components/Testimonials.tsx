@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
+import RemoteImage from './RemoteImage';
 
 export default function Testimonials({ cases = [] }: { cases?: any[] }) {
   const testimonials = cases.length > 0 ? cases.map(c => ({
@@ -127,7 +128,7 @@ export default function Testimonials({ cases = [] }: { cases?: any[] }) {
               {/* Avatar Flotante */}
               <div className="absolute -top-10 left-8 md:left-10 w-20 h-20 rounded-full border-4 border-brand-light bg-gray-300 flex items-center justify-center shadow-md overflow-hidden">
                 {(testimonial as any).image_url ? (
-                  <img src={(testimonial as any).image_url} alt={`Fotografía del paciente ${testimonial.name}`} className="w-full h-full object-cover" />
+                  <RemoteImage src={(testimonial as any).image_url} alt={`Fotografía del paciente ${testimonial.name}`} fill sizes="80px" className="object-cover" />
                 ) : (
                   <span className="text-xl font-bold text-gray-500">{testimonial.initials}</span>
                 )}
@@ -161,10 +162,12 @@ export default function Testimonials({ cases = [] }: { cases?: any[] }) {
                           onClick={() => setPreviewImage({ url: (testimonial as any).before_image_url, title: `Antes - ${testimonial.name}` })}
                           title="Clic para ampliar foto"
                         >
-                          <img
+                          <RemoteImage
                             src={(testimonial as any).before_image_url}
                             alt={`Foto del antes de ${testimonial.name}`}
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            fill
+                            sizes="(min-width: 768px) 200px, 45vw"
+                            className="object-cover transition-transform duration-300 group-hover:scale-105"
                             loading="lazy"
                           />
                           <span className="absolute bottom-1.5 left-1.5 bg-brand-navy/85 backdrop-blur-xs text-white text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wider shadow-xs">
@@ -178,10 +181,12 @@ export default function Testimonials({ cases = [] }: { cases?: any[] }) {
                           onClick={() => setPreviewImage({ url: (testimonial as any).after_image_url, title: `Después - ${testimonial.name}` })}
                           title="Clic para ampliar foto"
                         >
-                          <img
+                          <RemoteImage
                             src={(testimonial as any).after_image_url}
                             alt={`Foto del después de ${testimonial.name}`}
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            fill
+                            sizes="(min-width: 768px) 200px, 45vw"
+                            className="object-cover transition-transform duration-300 group-hover:scale-105"
                             loading="lazy"
                           />
                           <span className="absolute bottom-1.5 left-1.5 bg-brand-electric/90 backdrop-blur-xs text-white text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wider shadow-xs">
@@ -259,10 +264,13 @@ export default function Testimonials({ cases = [] }: { cases?: any[] }) {
               </button>
             </div>
             <div className="w-full max-h-[75vh] overflow-hidden rounded-2xl mt-2 bg-black/5 flex items-center justify-center">
-              <img
+              <RemoteImage
                 src={previewImage.url}
                 alt={previewImage.title}
-                className="max-h-[75vh] w-auto object-contain rounded-2xl"
+                width={1080}
+                height={1350}
+                sizes="(min-width: 768px) 700px, 95vw"
+                className="max-h-[75vh] w-auto h-auto object-contain rounded-2xl"
               />
             </div>
           </div>

@@ -435,8 +435,8 @@ export default function ContentPage() {
                 onClick={() => {
                   if (resetConfirmText.trim().toLowerCase() === 'confirmar') {
                     if (resetModal === 'hero') {
-                      setHeroTitle('Convierte tu <br class="hidden md:block" /><span class="text-brand-electric">alimentación</span> en una <br class="hidden lg:block" />ventaja competitiva');
-                      setHeroSubtitle('Planes nutricionales precisos y personalizados para atletas y entusiastas del fitness que buscan optimizar su rendimiento, composición corporal y recuperación.');
+                      setHeroTitle('<span class="text-brand-electric">Nutricionista Deportivo y Clínico en Quito</span><br class="hidden md:block" /> Convierte tu alimentación en una ventaja competitiva');
+                      setHeroSubtitle('Planes nutricionales precisos y personalizados en Quito y online para atletas y pacientes que buscan optimizar su rendimiento, composición corporal y recuperación.');
                     } else if (resetModal === 'about') {
                       setAboutTitle('<span class="text-brand-electric">Nutricionista Deportivo</span>, <br class="hidden md:block" />Entrenador y Chef Profesional');
                       setAboutContent('Soy Andrés Burbano. Mi objetivo no es únicamente ayudarte a mejorar tu alimentación, sino utilizar la nutrición como una herramienta para potenciar tu rendimiento, optimizar tu composición corporal y construir hábitos que puedas mantener en el tiempo. Trabajo con deportistas de alto rendimiento, futbolistas, atletas recreativos y personas que desean mejorar su salud mediante un enfoque basado en evidencia científica y completamente personalizado.<br><br>Cada plan nutricional comienza con una evaluación integral que me permite comprender cómo funciona tu cuerpo, cuáles son tus objetivos y qué estrategias son las más adecuadas para alcanzarlos. Actualmente colaboro con procesos de nutrición deportiva en fútbol formativo y continúo formándome de manera constante para ofrecer intervenciones respaldadas por la ciencia y adaptadas a las necesidades reales de cada paciente.');
